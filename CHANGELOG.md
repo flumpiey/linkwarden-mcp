@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented in this file.
 
+## [Unreleased]
+
+### Removed
+
+- **Breaking:** Python 3.10 support. `requires-python` is now `>=3.11`
+
+### Security
+
+- Lock dnspython 2.9.2 and filelock 4.7.0 for every supported Python (GHSA-45c3-73f7-pv4m, GHSA-vvf4-9x63-8xvv, GHSA-v4x8-3wr5-3wq8)
+
 ## [0.1.7] - 2026-11-27
 
 ### Fixed

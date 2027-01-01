@@ -4,7 +4,7 @@ Validation guide for feature `001-linkwarden-mcp-server`. Implementation tracked
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - [uv](https://docs.astral.sh/uv/) installed
 - Linkwarden instance with API token (manual smoke only — CI uses mocks)
 
