@@ -10,7 +10,7 @@ Replace the Docker-based Linkwarden MCP with a uvx-installable Python server exp
 
 ## Technical Context
 
-**Language/Version**: Python ≥3.10  
+**Language/Version**: Python ≥3.11  
 **Primary Dependencies**: FastMCP 2.x (`fastmcp>=2.0`), httpx  
 **Build**: hatchling (not uv_build)  
 **Dev Dependencies**: pytest, pytest-asyncio, respx, ruff, hatchling, hatch  
@@ -107,7 +107,7 @@ See [contracts/packaging.md](./contracts/packaging.md). Non-negotiables from man
 
 ### Phase A — Project baseline (first commit)
 
-1. `pyproject.toml` — hatchling, Python ≥3.10, FastMCP 2.x, dev deps, scripts entry, sdist include, ruff `py310`
+1. `pyproject.toml` — hatchling, Python ≥3.11, FastMCP 2.x, dev deps, scripts entry, sdist include, ruff `py311`
 2. `LICENSE`, `README.md`, `.github/workflows/publish.yml` (publish environment + OIDC)
 3. `src/linkwarden_mcp/spec/` — placeholder openapi + seed `DIVERGENCES.md`
 4. `tests/test_sdist_contents.py` — forbidden-path assertions (copy pattern from manager-mcp)

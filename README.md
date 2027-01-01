@@ -240,7 +240,7 @@ uv run pytest
 - The test suite is offline and uses `respx` mocks. It needs no Linkwarden instance.
 - `pre-commit` runs `ruff check` and `pytest`. `commit-msg` enforces Conventional Commits.
 - `npm run pre-publish` runs the release gate: ruff, pytest, sdist contents, `python -m build`, `twine check` and `npx @anthropic-ai/mcpb pack mcpb`.
-- CI runs ruff and pytest on Python 3.10 and 3.12. A published GitHub Release uploads to PyPI and the MCP Registry.
+- CI runs ruff and pytest on Python 3.11 and 3.12. A published GitHub Release uploads to PyPI and the MCP Registry.
 
 ## Licence
 

@@ -11,7 +11,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = ["fastmcp>=2.0", "httpx"]
 
 [project.scripts]
@@ -39,7 +39,7 @@ only-include = [
 | Missing sdist include | Empty sdist on PyPI; add explicit list in first commit |
 | Placeholder description | PyPI blocks re-upload of same version; set final text before `0.1.0` |
 | `uv_build` backend | Use hatchling to match manager-mcp and `hatch build` CI |
-| Python 3.13-only | `requires-python = ">=3.10"`, ruff `target-version = "py310"` |
+| Python 3.13-only | `requires-python = ">=3.11"`, ruff `target-version = "py311"` |
 
 ## Publish workflow
 
