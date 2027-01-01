@@ -6,14 +6,25 @@
 # while a local linkwarden-mcp process holds .venv/Scripts/linkwarden-mcp.exe).
 
 pre-commit:
-  piped: true
   commands:
-    ruff:
-      priority: 1
-      run: uv run --no-sync ruff check src tests
-    pytest:
-      priority: 2
-      run: uv run --no-sync pytest
+    verify:
+      glob: "*.py"
+      run: node scripts/verify.mjs fast {staged_files}
+
+# The glob matches the paths filter in .github/workflows/ci.yml: a docs-only push runs no tests.
+pre-push:
+  commands:
+    verify:
+      glob:
+        - "src/**"
+        - "tests/**"
+        - "pyproject.toml"
+        - "uv.lock"
+        - ".python-version"
+        - "lefthook.yml"
+        - "scripts/verify.mjs"
+        - ".github/workflows/ci.yml"
+      run: node scripts/verify.mjs push
 
 commit-msg:
   commands:
@@ -37,9 +48,6 @@ pre-publish:
     pytest:
       priority: 3
       run: uv run --no-sync pytest
-    sdist-contents:
-      priority: 4
-      run: uv run --no-sync pytest tests/test_sdist_contents.py
     build:
       priority: 5
       run: uv run --no-sync python -m build

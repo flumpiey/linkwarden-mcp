@@ -1,9 +1,24 @@
 name: ci
 
+# The paths match the pre-push glob in lefthook.yml: a docs-only change runs no tests.
 on:
-  push:
-    branches: [main, master]
   pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+      - "lefthook.yml"
+      - "scripts/verify.mjs"
+      - ".github/workflows/ci.yml"
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   test:
@@ -13,15 +28,13 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
       - name: Install uv
         uses: astral-sh/setup-uv@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Sync
         run: uv sync --extra dev
-      - name: Ruff
-        run: uv run ruff check src tests
-      - name: Pytest
-        run: uv run pytest
-      - name: Sdist contents
-        run: uv run pytest tests/test_sdist_contents.py
+      - name: Verify
+        run: node scripts/verify.mjs ci
